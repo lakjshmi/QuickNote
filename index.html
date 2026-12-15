@@ -9,7 +9,6 @@
   <meta name="apple-mobile-web-app-title" content="QuickNote" />
   <title>QuickNote</title>
 
-  <!-- Inline App Icon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2337352f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='280'%3EQ%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2337352f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='280'%3EQ%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" id="pwa-manifest" />
@@ -68,7 +67,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 270px;
+      width: 280px;
       background-color: var(--bg-sidebar);
       border-right: 1px solid var(--border-color);
       display: flex;
@@ -77,14 +76,20 @@
       flex-shrink: 0;
     }
 
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      margin-bottom: 14px;
+    }
+
     .app-brand {
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 6px 8px;
       font-weight: 600;
       font-size: 15px;
-      margin-bottom: 14px;
     }
 
     .app-logo {
@@ -98,6 +103,22 @@
       justify-content: center;
       font-size: 12px;
       font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .reset-btn {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 3px 7px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
     }
 
     .sidebar-label {
@@ -119,17 +140,20 @@
     }
 
     .db-item {
-      padding: 8px;
+      padding: 9px 8px;
       border-radius: 6px;
       font-size: 13px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      transition: background 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     .db-item:hover {
       background-color: var(--bg-hover);
+      border-color: var(--border-color);
     }
 
     .db-item-top {
@@ -154,7 +178,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Notion Tags */
+    /* Notion Category Tags */
     .tag {
       font-size: 11px;
       padding: 2px 6px;
@@ -164,15 +188,15 @@
     }
 
     .tag-Credentials { background: var(--tag-orange-bg); color: var(--tag-orange-text); }
-    .tag-Contacts { background: var(--tag-blue-bg); color: var(--tag-blue-text); }
-    .tag-Meetings { background: var(--tag-purple-bg); color: var(--tag-purple-text); }
+    .tag-Books { background: var(--tag-purple-bg); color: var(--tag-purple-text); }
     .tag-Travel { background: var(--tag-yellow-bg); color: var(--tag-yellow-text); }
-    .tag-Promos { background: var(--tag-pink-bg); color: var(--tag-pink-text); }
-    .tag-Bookmarks { background: var(--tag-gray-bg); color: var(--tag-gray-text); }
-    .tag-Preferences { background: var(--tag-green-bg); color: var(--tag-green-text); }
+    .tag-Events { background: var(--tag-blue-bg); color: var(--tag-blue-text); }
+    .tag-Dietary { background: var(--tag-green-bg); color: var(--tag-green-text); }
+    .tag-Contacts { background: var(--tag-pink-bg); color: var(--tag-pink-text); }
     .tag-Access { background: var(--tag-red-bg); color: var(--tag-red-text); }
+    .tag-Notes { background: var(--tag-gray-bg); color: var(--tag-gray-text); }
 
-    /* Main Column */
+    /* Main Chat Column */
     .main {
       flex: 1;
       display: flex;
@@ -202,16 +226,16 @@
 
     .drawer-btn {
       display: none;
-      background: none;
+      background: var(--bg-sidebar);
       border: 1px solid var(--border-color);
-      border-radius: 5px;
-      padding: 4px 8px;
+      border-radius: 6px;
+      padding: 5px 10px;
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-primary);
       cursor: pointer;
     }
 
-    /* Chat Stream */
     .chat-container {
       flex: 1;
       overflow-y: auto;
@@ -224,7 +248,7 @@
     .message-row {
       display: flex;
       flex-direction: column;
-      max-width: 82%;
+      max-width: 84%;
     }
 
     .message-row.user {
@@ -241,7 +265,7 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 14px;
-      line-height: 1.48;
+      line-height: 1.5;
       word-break: break-word;
     }
 
@@ -285,16 +309,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      cursor: pointer;
+    }
+
+    .notion-card-embed:hover {
+      background: var(--bg-hover);
     }
 
     .mono-code {
       font-family: var(--font-mono);
       background: var(--bg-bubble-user);
-      padding: 4px 7px;
-      border-radius: 4px;
+      padding: 6px 8px;
+      border-radius: 5px;
       font-size: 12.5px;
-      display: inline-block;
-      margin-top: 4px;
+      display: block;
+      margin-top: 6px;
+      border: 1px solid var(--border-color);
     }
 
     .timestamp {
@@ -304,7 +334,7 @@
       padding: 0 2px;
     }
 
-    /* Single Pill & Expandable Retrieval Drawer */
+    /* Single Pill + 10 Sub-Pills Drawer */
     .sim-bar {
       padding: 8px 14% 4px;
       flex-shrink: 0;
@@ -314,16 +344,16 @@
     .sim-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 12.5px;
       font-weight: 500;
       background: var(--bg-sidebar);
       border: 1px solid #d3d3d0;
       color: var(--text-primary);
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s;
+      user-select: none;
     }
 
     .sim-pill:hover {
@@ -344,11 +374,13 @@
       margin-top: 8px;
       padding: 10px;
       background: var(--bg-main);
-      border: 1px solid var(--border-color);
+      border: 1px solid #d3d3d0;
       border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
       flex-wrap: wrap;
       gap: 7px;
+      max-height: 185px;
+      overflow-y: auto;
     }
 
     .sim-menu.open {
@@ -361,18 +393,17 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       padding: 6px 11px;
-      border-radius: 8px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s;
-      text-align: left;
+      transition: background 0.15s;
     }
 
     .sim-option:hover {
       background: var(--bg-hover);
-      border-color: #c7c7c4;
+      border-color: #bdbdb9;
     }
 
-    /* Input Box */
+    /* Input Area */
     .input-wrapper {
       padding: 10px 14% 16px;
       background: var(--bg-main);
@@ -385,7 +416,7 @@
       gap: 8px;
       border: 1px solid #d3d3d0;
       border-radius: 10px;
-      padding: 8px 10px 8px 14px;
+      padding: 7px 8px 7px 14px;
       background: var(--bg-main);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
@@ -399,7 +430,7 @@
       min-width: 0;
       border: none;
       outline: none;
-      font-size: 14px;
+      font-size: 15px;
       font-family: var(--font-sans);
       color: var(--text-primary);
       background: transparent;
@@ -414,7 +445,7 @@
       color: #fff;
       border: none;
       border-radius: 7px;
-      padding: 7px 14px;
+      padding: 8px 15px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -423,6 +454,77 @@
 
     .send-btn:active {
       opacity: 0.8;
+    }
+
+    /* Notion Page Inspector Modal (When clicking filed sidebar items) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.4);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .notion-modal {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-body {
+      font-size: 14px;
+      line-height: 1.6;
+      background: var(--bg-sidebar);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
     }
 
     /* Mobile Drawer Overlay */
@@ -439,7 +541,7 @@
         position: fixed;
         top: 0;
         bottom: 0;
-        left: -280px;
+        left: -290px;
         z-index: 30;
         transition: left 0.22s ease;
       }
@@ -461,221 +563,155 @@
 </head>
 <body>
 
-  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <div class="overlay" id="overlay"></div>
 
-  <!-- Auto-Organized Memory Drawer -->
+  <!-- Sidebar: Filed Memory Items -->
   <aside class="sidebar" id="sidebar">
-    <div class="app-brand">
-      <div class="app-logo">Q</div>
-      <span>QuickNote</span>
+    <div class="sidebar-top">
+      <div class="app-brand">
+        <div class="app-logo">Q</div>
+        <span>QuickNote</span>
+      </div>
+      <button type="button" class="reset-btn" id="resetBtn" title="Reset demo data">Reset</button>
     </div>
-    <div class="sidebar-label">Auto-Organized Memory</div>
+    <div class="sidebar-label">Filed Memory (Tap to inspect)</div>
     <div class="db-list" id="dbList"></div>
   </aside>
 
-  <!-- Main Chat Area -->
+  <!-- Main Chat Column -->
   <main class="main">
     <header class="topbar">
       <div class="topbar-title">
         <div class="app-logo">Q</div>
         <span>QuickNote</span>
       </div>
-      <button class="drawer-btn" onclick="toggleSidebar()">Memory (8)</button>
+      <button type="button" class="drawer-btn" id="drawerBtn">Memory (10)</button>
     </header>
 
     <div class="chat-container" id="chatContainer"></div>
 
-    <!-- Single Pill Trigger for All 8 Retrieval Scenarios -->
+    <!-- Single Pill with 10 Retrieval Scenarios -->
     <div class="sim-bar">
-      <button type="button" class="sim-pill" id="simPill" onclick="toggleSimMenu()">
+      <button type="button" class="sim-pill" id="simPill">
         <span>✨ Simulate info retrieval</span>
         <span class="chevron">▲</span>
       </button>
 
       <div class="sim-menu" id="simMenu">
-        <button type="button" class="sim-option" onclick="triggerRetrieval('What is the Wi-Fi password at the studio?')">🔐 Password / Wi-Fi</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('Do I have any contact from Stripe?')">👤 Contact details</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('When is my design sync meeting?')">📅 Meeting info</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('What is my IndiGo flight PNR?')">✈️ Flight / Travel PNR</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('What is my Figma promo code?')">🏷️ Promo code</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('Which book did Ananya recommend?')">📚 Saved book / link</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('What is my usual coffee order?')">☕ Coffee preference</button>
-        <button type="button" class="sim-option" onclick="triggerRetrieval('What is the Airbnb door PIN?')">🚪 Door / Gate PIN</button>
+        <button type="button" class="sim-option" data-sim-id="1">🔐 Password</button>
+        <button type="button" class="sim-option" data-sim-id="2">📚 Book recommendation</button>
+        <button type="button" class="sim-option" data-sim-id="3">✈️ Flight details</button>
+        <button type="button" class="sim-option" data-sim-id="4">📅 Event details</button>
+        <button type="button" class="sim-option" data-sim-id="5">🥗 Dietary restrictions</button>
+        <button type="button" class="sim-option" data-sim-id="6">👤 Contact details</button>
+        <button type="button" class="sim-option" data-sim-id="7">🚪 Door / Gate PIN</button>
+        <button type="button" class="sim-option" data-sim-id="8">🏷️ Promo code</button>
+        <button type="button" class="sim-option" data-sim-id="9">☕ Coffee order</button>
+        <button type="button" class="sim-option" data-sim-id="10">🪪 Frequent flyer ID</button>
       </div>
     </div>
 
     <!-- Message Input Box -->
     <div class="input-wrapper">
       <form class="input-box" id="chatForm">
-        <input type="text" id="userInput" placeholder="Dump any info or ask QuickNote..." autocomplete="off" />
-        <button type="submit" class="send-btn">Send</button>
+        <input type="text" id="userInput" placeholder="Message anything to save or ask..." autocomplete="off" />
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
       </form>
     </div>
   </main>
 
+  <!-- Detail Modal when clicking any filed item -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="notion-modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button type="button" class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-meta">
+        <span class="tag" id="modalTag"></span>
+        <span id="modalTime"></span>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
     // 1. Register Inline PWA Manifest & Service Worker
     (function setupPWA() {
-      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2337352f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='280'%3EQ%3C/text%3E%3C/svg%3E";
-      const manifest = {
-        name: "QuickNote",
-        short_name: "QuickNote",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#ffffff",
-        theme_color: "#ffffff",
-        icons: [
-          { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(manifestBlob));
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2337352f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='280'%3EQ%3C/text%3E%3C/svg%3E";
+        const manifest = {
+          name: "QuickNote",
+          short_name: "QuickNote",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#ffffff",
+          theme_color: "#ffffff",
+          icons: [
+            { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
+            { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(manifestBlob));
 
-      if ("serviceWorker" in navigator) {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response('Offline'))));
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
+        if ("serviceWorker" in navigator) {
+          const swCode = "self.addEventListener('install', e => self.skipWaiting());";
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {}
     })();
 
-    // 2. Pre-loaded Sample Memory Items (8 Distinct Types)
-    const memoryStore = [
+    // 2. Storage Keys & Safe LocalStorage Helpers
+    const STORAGE_MEMORY_KEY = "quicknote_memory_v1";
+    const STORAGE_CHAT_KEY = "quicknote_chat_v1";
+
+    const DEFAULT_MEMORY = [
       {
         id: 1,
         category: "Credentials",
+        topicLabel: "your Studio Wi-Fi password",
+        questionPrompt: "What is my Studio Wi-Fi password?",
         title: "Studio Wi-Fi Password",
         content: "Network: Studio_5G | Password: CreateFast2026!",
-        keywords: ["wifi", "wi-fi", "password", "studio", "network"]
+        keywords: ["wifi", "wi-fi", "password", "studio", "network"],
+        savedAt: "Yesterday, 10:14 AM"
       },
       {
         id: 2,
-        category: "Contacts",
-        title: "Rohan Mehta — Stripe",
-        content: "Product Partnerships at Stripe | rohan.m@stripe-example.com | +91 98450 11223",
-        keywords: ["stripe", "contact", "rohan", "person", "email", "number"]
+        category: "Books",
+        topicLabel: "the book recommendation from Ananya",
+        questionPrompt: "What book did Ananya recommend to me?",
+        title: "Book Recommendation: The Mom Test",
+        content: "Recommended by Ananya — 'The Mom Test' by Rob Fitzpatrick (read before customer interviews).",
+        keywords: ["book", "recommendation", "ananya", "mom test", "read"],
+        savedAt: "Yesterday, 11:30 AM"
       },
       {
         id: 3,
-        category: "Meetings",
-        title: "Design System Sync",
-        content: "Thursday at 4:30 PM IST with Priya & Karthik | Google Meet: meet.google.com/abc-defg-hij",
-        keywords: ["meeting", "sync", "design", "thursday", "priya", "call", "schedule"]
+        category: "Travel",
+        topicLabel: "your upcoming flight details",
+        questionPrompt: "Show me my flight details",
+        title: "IndiGo Flight BLR → BOM",
+        content: "Flight 6E-5312 | PNR: K8X92P | Departs Fri 7:15 AM from Terminal 1 | Seat 14A",
+        keywords: ["flight", "pnr", "indigo", "travel", "blr", "bom", "seat"],
+        savedAt: "Yesterday, 1:05 PM"
       },
       {
         id: 4,
-        category: "Travel",
-        title: "IndiGo Flight BLR → BOM",
-        content: "PNR: K8X92P | Flight 6E-5312 | Departs Fri 7:15 AM, Seat 14A",
-        keywords: ["flight", "pnr", "indigo", "travel", "ticket", "seat", "blr"]
+        category: "Events",
+        topicLabel: "your upcoming event details",
+        questionPrompt: "What are the details for the Design Meetup event?",
+        title: "Bengaluru Design Systems Meetup",
+        content: "Saturday, 5:00 PM at Indiranagar Social | Entry Pass Code: BLR-UX-88",
+        keywords: ["event", "meetup", "saturday", "indiranagar", "pass", "schedule"],
+        savedAt: "Yesterday, 3:20 PM"
       },
       {
         id: 5,
-        category: "Promos",
-        title: "Figma Annual Promo Code",
-        content: "Code: BUILDFAST20 (20% off annual plan, valid till Dec 31)",
-        keywords: ["promo", "code", "figma", "discount", "coupon", "voucher"]
-      },
-      {
-        id: 6,
-        category: "Bookmarks",
-        title: "Book: The Mom Test",
-        content: "Recommended by Ananya — read before user discovery interviews",
-        keywords: ["book", "ananya", "recommend", "mom test", "read", "link"]
-      },
-      {
-        id: 7,
-        category: "Preferences",
-        title: "Usual Coffee Order",
-        content: "Iced oat milk cortado, no sugar, extra shot on the side",
-        keywords: ["coffee", "order", "cortado", "oat", "drink", "preference"]
-      },
-      {
-        id: 8,
-        category: "Access",
-        title: "Airbnb Main Door PIN",
-        content: "Keypad code: 4829# (Lockbox near lift is 1190)",
-        keywords: ["door", "pin", "airbnb", "gate", "code", "keypad", "lockbox"]
-      }
-    ];
-
-    const initialMessages = [
-      {
-        sender: "user",
-        text: "Studio wifi is Studio_5G and password is CreateFast2026!",
-        time: "10:14 AM"
-      },
-      {
-        sender: "ai",
-        text: "Saved and indexed automatically.",
-        card: { category: "Credentials", title: "Studio Wi-Fi Password" },
-        time: "10:14 AM"
-      },
-      {
-        sender: "user",
-        text: "Design sync meeting with Priya & Karthik on Thursday 4:30 PM — meet.google.com/abc-defg-hij",
-        time: "10:16 AM"
-      },
-      {
-        sender: "ai",
-        text: "Filed under Meetings.",
-        card: { category: "Meetings", title: "Design System Sync" },
-        time: "10:16 AM"
-      }
-    ];
-
-    const chatContainer = document.getElementById("chatContainer");
-    const dbList = document.getElementById("dbList");
-    const chatForm = document.getElementById("chatForm");
-    const userInput = document.getElementById("userInput");
-    const simPill = document.getElementById("simPill");
-    const simMenu = document.getElementById("simMenu");
-
-    function renderSidebar() {
-      dbList.innerHTML = "";
-      document.querySelector(".drawer-btn").textContent = `Memory (${memoryStore.length})`;
-      memoryStore.slice().reverse().forEach(item => {
-        const div = document.createElement("div");
-        div.className = "db-item";
-        div.innerHTML = `
-          <div class="db-item-top">
-            <span class="db-item-title">${escapeHtml(item.title)}</span>
-            <span class="tag tag-${item.category}">${item.category}</span>
-          </div>
-          <div class="db-item-preview">${escapeHtml(item.content)}</div>
-        `;
-        dbList.appendChild(div);
-      });
-    }
-
-    function appendMessage({ sender, text, card, time }) {
-      const row = document.createElement("div");
-      row.className = `message-row ${sender}`;
-
-      if (sender === "user") {
-        row.innerHTML = `
-          <div class="bubble">${escapeHtml(text)}</div>
-          <div class="timestamp">${time}</div>
-        `;
-      } else {
-        const cardHtml = card
-          ? `<div class="notion-card-embed">
-               <span>📄 <strong>${escapeHtml(card.title)}</strong></span>
-               <span class="tag tag-${card.category}">${card.category}</span>
-             </div>`
-          : "";
-        row.innerHTML = `
-          <div class="ai-header"><span class="ai-dot"></span> QuickNote AI</div>
-          <div class="bubble">
-            <div>${text}</div>
-            ${cardHtml}
-          </div>
-          <div class="timestamp">${time}</div>
-        `;
-      }
-
-      chatContainer.appendChild(row);
-      chatCo
+        category: "Dietary",
+        topicLabel: "Priya's dietary restrictions",
+        questionPrompt: "What are Priya's dietary restrictions?",
+        title: "Priya — Dietary Restrictions",
+        content: "Strictly vegetarian, allergic to peanu
